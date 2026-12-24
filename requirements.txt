@@ -1,0 +1,5 @@
+fpdf2
+uharfbuzz
+pikepdf
+Pillow
+PyMuPDF  # optionnel : aperçus PNG

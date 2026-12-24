@@ -1,0 +1,4 @@
+.venv/
+fontdl/
+__pycache__/
+*.pyc
