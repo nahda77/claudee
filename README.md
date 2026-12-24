@@ -80,3 +80,59 @@ Par défaut, le script prend `sources/agenda_modele_2027.pdf`,
 `make_agenda.py` pour le détail des zones de logo, des teintes et du
 nettoyage pré-presse (suppression des résidus CMJN des redactions,
 déduplication des séparations).
+
+## Nouvelle conception (v3) — `make_agenda_nouveau.py`
+
+Conception entièrement nouvelle, inspirée uniquement du logo ROA PRINT
+(le **losange**, motif central de la marque) : compositions épurées,
+grands blancs, grille régulière, orange utilisé avec parcimonie
+(barres, chiffres clés, annotations de fêtes). Le fichier de référence
+n'est utilisé **que comme source de contenu** — toutes les informations
+calendaires sont reprises fidèlement (dates, jours, mois, fêtes
+nationales et religieuses, mentions du planning, horaires 8 h–20 h) ;
+seules les formes de présentation arabes du modèle sont converties en
+arabe logique (rendu identique). Les graphies du modèle sont conservées
+verbatim (« Calendriel annuel 2027 », « Passepeort »), de même que la
+mention « Jour de l’An » sur la page du 30 décembre 2026, telle que
+placée au modèle.
+
+Mise en page par page :
+
+- **Couverture** : losange central, grand logo ROA PRINT, « AGENDA »
+  chasseurs, « 2027 » en grand orange, trios de losanges ;
+- **Gardes** (p. 2 et 10) : losanges concentriques très clairs au centre,
+  petit logo en pied ;
+- **Mémento** : champs bilingues FR/AR avec filet d'écriture, bloc
+  « En cas d'urgence, prévenir » ;
+- **Jours fériés 2027** : sections Fêtes Nationales / Fêtes Religieuses ;
+- **Calendriel annuel 2027** : 12 mois, dimanches en orange, jours
+  fériés cerclés d'orange ;
+- **Planning annuel 2027** (4 pages × 3 mois) : jour FR, jour hégirien
+  en orange, jour arabe ; annotations de fêtes et étiquettes de mois
+  hégiriens en orange sous la ligne ; mois hégiriens couverts indiqués
+  en tête de chaque mois ;
+- **Pages-jours** (28 déc. 2026 – 3 janv. 2027) : jour FR + n° orange à
+  gauche, jour arabe + n° hégirien orange à droite, mois tifinagh au
+  centre ; horaires 8–20, bloc Notes et « @ » en symétrie selon le côté
+  (comme au modèle) ;
+- **Notes** (p. 19–20) : pages lignées.
+
+Technique : ReportLab avec tons directs `CMYKColorSep`
+(« Gris ROA » / « orange hbabi »), logo vectoriel importé par PyMuPDF
+(`show_pdf_page`), puis déduplication des séparations sur les objets
+d'origine du logo. Polices libres embarquées en sous-ensembles
+(`assets/fonts/`, licences OFL incluses) : Poppins (latin), Amiri
+(arabe — couverture complète des formes de présentation), Noto Sans
+Tifinagh. Audit du fichier généré : 20 pages 170 × 240 mm exactement,
+**exactement 2 objets `/Separation`** (Gris ROA, orange hbabi), **0**
+opération CMJN/RVB/gris non nulle, **0** image matricielle, polices
+100 % embarquées.
+
+```bash
+pip install pymupdf reportlab arabic-reshaper python-bidi
+python3 make_agenda_nouveau.py [base.pdf] [logo_roa.pdf] [sortie.pdf]
+# défaut : work/build_nouveau_base.pdf + assets/logo_roa_2024_2C_pantones.pdf
+#      -> output/Agenda_ROAPRINT_2027_Nouvelle_Conception.pdf
+```
+
+Aperçu : `output/apercu_planche_nouvelle_conception.png`.
