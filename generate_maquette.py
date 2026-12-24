@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 صلاتي: راحتي وسعادتي — د. محمد بولوز
-مجسّم تحريري (Maquette) من 6 صفحات — نسخة أولى للاعتماد البصري قبل التطبيق على الكتاب كاملاً.
+مجسّم تحريري (Maquette) من 6 صفحات — النسخة الثانية (V2) بعد ملاحظات الاعتماد الأولى.
 
 المواصفات الطباعية / Specifications
 -----------------------------------
@@ -15,9 +15,10 @@
   100 % K + plaque Pantone 144 C).
 - Texte : arabe RTL, ligatures et vocalisation via HarfBuzz (uharfbuzz via fpdf2).
 - Polices (libres, OFL — dossier fonts/) :
-    * Corps      : Noto Naskh Arabic (Regular/Bold)
-    * Versets    : Scheherazade New (naskh coranique, supporte le vocalisme Warsh)
-    * Titres     : Noto Kufi Arabic (SemiBold/Bold)
+    * Corps      : Noto Naskh Arabic 13 pt, interligne 18 pt, justification
+      par kashida (tatweel) contratee — aucun etirement excessif des espaces
+    * Versets    : Scheherazade New 16 pt en noir 100 % K ; hadiths en orange
+    * Titres     : Noto Kufi Arabic SemiBold (H1 16 pt, H2 13 pt, H3 11,5 pt)
 - Le texte est conservé intégralement : aucun mot supprimé, reformulé ou ajouté.
   Seuls la ponctuation typographique et les retours de ligne sont normalisés.
   Les versets sont présentés en blocs d'affichage orange pour la lisibilité.
@@ -53,9 +54,9 @@ BOT_Y = 194.5                          # bas du corps de texte
 BLACK = (0, 0, 0)                      # Noir 100 % K
 ORANGE = (242, 169, 0)                 # Pantone 144 C — équivalent #F2A900
 
-BODY_LH = 5.65                          # hauteur de ligne du corps (mm)
-SMALL_LH = 5.25
-VERSE_LH = 7.35
+BODY_LH = 6.35   # interligne corps 18 pt                          # hauteur de ligne du corps (mm)
+SMALL_LH = 5.9
+VERSE_LH = 9.2    # interligne versets 16 pt -> ~26 pt
 
 
 # ----------------------------------------------------------------------------
@@ -82,58 +83,40 @@ CONTENT = [
     h1("لماذا أصلي؟"),
     p("أصلي لأنني مسلم يسلم لله فيما يأمر وفيما ينهى وفيما يخبر، وأصلي لأن الصلاة ركن "
       "الإسلام الأعظم، وهي صلة الوصل بين العبد وربه، وأصلي امتثالاً لأمر الله تعالى "
-      "لإقامة العبودية الخالصة له.، والصلاة لب وجوهر العبادة."),
+      "لإقامة العبودية الخالصة له، والصلاة لب وجوهر العبادة."),
     h2("فأنا أصلي:"),
     p("لأن الصلاة صلة بالله تعالى تجدد عهدك مع مولاك في أوقات متقاربة، ووسيلة لذكره "
       "سبحانه، بما يجلب السكينة والطمأنينة ويكون سببا للسعادة، قال تعالى:",
       num=1),
     verse("﴿إِنَّنِيَ أَنَا اللَّهُ لَا إِلَهَ إِلَّا أَنَا فَاعْبُدْنِي وَأَقِمِ الصَّلَاةَ لِذِكْرِيَ﴾",
-          ref="سورة طه، الآية 13"),
+          ref="سورة طه، الآية 14"),
     p("وقال تعالى:", cont=True),
     verse("﴿الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُمْ بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾",
           ref="سورة الرعد، رقم الآية: 28"),
     p("لأن الصلاة وقاية وحصن من الفواحش والمنكرات، تهذب السلوك وتقوم الأخلاق، قال تعالى:",
       num=2),
     verse("﴿اتْلُ مَا أُوحِيَ إِلَيْكَ مِنَ الْكِتَابِ وَأَقِمِ الصَّلَاةَ إِنَّ الصَّلَاةَ تَنْهَى عَنِ الْفَحْشَاءِ وَالْمُنْكَرِ وَلَذِكْرُ اللَّهِ أَكْبَرُ وَاللَّهُ يَعْلَمُ مَا تَصْنَعُونَ﴾",
-          ref="سورة العنكبوت، الآية 44"),
+          ref="سورة العنكبوت، الآية 45"),
 
     # --- صفحة 3 : لماذا أصلي (3-4) والخلاصة ----------------------------------
     p("لأن الصلاة مَصدر للاستعانة بالله والثبات على المبادئ في هذه الحياة مهما كانت "
-      "تقلباتها في الخير أو الشر، فهي تزود المومن بطاقة مواجهة مختلف أشكال الابتلاءات "
+      "تقلباتها في الخير أو الشر، فهي تزود المؤمن بطاقة مواجهة مختلف أشكال الابتلاءات "
       "والهموم والأحزان وغيرها، قال تعالى:", num=3),
     verse("﴿وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى الْخَاشِعِينَ﴾",
-          ref="سورة البقرة، الآية 44"),
+          ref="سورة البقرة، الآية 45"),
     p("لأن الصلاة سبب للفلاح والنجاة في الدنيا والآخرة، وسبب لتحقيق الحياة الطيبة في "
       "الدنيا والفوز بالجنة والنجاة من النار. قال تعالى:", num=4),
-    verse("﴿قَدْ أَفْلَحَ الْمُؤْمِنُونَ (1) الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ (2﴾",
+    verse("﴿قَدْ أَفْلَحَ الْمُؤْمِنُونَ (1)\nالَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ (2)﴾",
           ref="سورة المؤمنون، الآيتان 1 و2"),
-    p("وقال سبحانه في سورة المدثر عن المجرمين ممن لم يكونوا يبالون بأمر الايمان والدين والصلاة:",
+    p("وقال سبحانه في سورة المدثر عن المجرمين ممن لم يكونوا يبالون بأمر الإيمان والدين والصلاة:",
       cont=True),
     verse("﴿مَا سَلَكَكُمْ فِي سَقَرَ • قَالُوا لَمْ نَكُ مِنَ الْمُصَلِّينَ﴾",
-          ref="الآيتان 43 و44"),
-    p("**فهذه الصلوات لتحقيق العبودية لله:** فهي الغاية الكبرى التي خلق الله الإنس والجن من أجلها.",
-      bullet=True),
-    p("**ولتقوية الصلة بالله تعالى وتلقي العون منه والتوفيق والأنوار:** فالصلاة تمد القلب بالطمأنينة، وتجلو الهموم، وتعد غذاءً نافعا للروح.",
-      bullet=True),
-    p("**وتجدد عهدك مع الله تعالى:** فالصلاة تذكر العبد بمولاه في مواقيت متقاربة خلال اليوم والليلة.",
-      bullet=True),
-    p("**وتنهاك عن الشر والأهواء المنحرفة:** فالصلاة تساهم في تهذيب الأخلاق وتردع النفس عن الفحشاء والمنكر.",
-      bullet=True),
+          ref="الآيتان 42 و43"),
 
     # --- صفحة 4 : المقاصد الشرعية للصلاة ------------------------------------
     h1("المقاصد الشرعية للصلاة"),
     p("تنقسم مقاصد الصلاة بين مقاصد أصلية ومقاصد تابعة ومقاصد تناسب الضروريات الخمس الكبرى:",
       first_gap=True),
-    p("**حفظ الدين (المقصد الأصلي الأول):** فالصلاة عمود الدين، وبها يستقيم إيمان العبد وحفظ صلته بخالقه.",
-      bullet=True),
-    p("**تزكية النفس وتطهيرها:** تطهير القلب من الغفلة، والكبر، والكسل، وتعويد النفس على الخضوع والانقياد والخشوع.",
-      bullet=True),
-    p("**الانقياد والخضوع لله (المقصد الأصلي للعبادات):** حيث تتجرد النية لله وحده دون التفتيش وراء المصلحة الشخصية المادية، فالصلاة مقصد أصلي في ذاته.",
-      bullet=True),
-    p("**حفظ النفس والعقل (المقاصد التابعة):** فالصلاة تمنح الروح والجسم توازناً نفسياً وعقلياً، وتحميهما من الضغوط والاضطرابات اليومية عبر السكينة والطمأنينة التي يكتسبها المصلّي.",
-      bullet=True),
-    p("**تنظيم الوقت والانضباط الاجتماعي:** حيث تربي الصلاة المسلم على احترام الوقت، والنظافة المستمرة (الوضوء)، والاجتماع بالمسلمين في الجماعة (ترابط المجتمع).",
-      bullet=True),
     p("فالصلاة ترتبط ارتباطاً وثيقاً بمقاصد الشريعة الضرورية (الكليات الخمس) لحمايتها وتثبيتها:"),
     p("**حفظ الدين:** فالصلاة هي الركيزة الأولى لحفظ الدين؛ وهي عماد الخيمة الإسلامية، وبسقوطها يهدم "
       "الدين في حياة الفرد (قال النبي ﷺ:", bullet=True),
@@ -143,34 +126,17 @@ CONTENT = [
       "كما أن أحكامها كـ «الرخص في السفر والمرض» شُرعت لرفع الحرج والمشقة لحماية الجسد من التلف.",
       bullet=True),
     p("**حفظ العقل:** يشترط في الصلاة حضور العقل ووعيه قال تعالى:", bullet=True),
-    verse("﴿لَا تَقْرَبُوا الصَّلَاةَ وَأَنْتُمْ سُكَارَى حَتَّى تَعْلَمُوا مَا تَقُولُونَ)،"),
+    verse("﴿لَا تَقْرَبُوا الصَّلَاةَ وَأَنْتُمْ سُكَارَى حَتَّى تَعْلَمُوا مَا تَقُولُونَ﴾",
+          ref="سورة النساء، الآية 43"),
     p("**حفظ النسل والعرض:** فالصلاة حصن حصين ينهى عن الفواحش (الزنا والمقدمات المحرمة) التي تهدم "
       "الأنساب وتخلطها، مصداقاً لقوله تعالى:", bullet=True),
-    verse("﴿إِنَّ الصَّلَاةَ تَنْهَى عَنِ الْفَحْشَاءِ وَالْمُنْكَرِ﴾"),
+    verse("﴿إِنَّ الصَّلَاةَ تَنْهَى عَنِ الْفَحْشَاءِ وَالْمُنْكَرِ﴾",
+          ref="سورة العنكبوت، الآية 45"),
     p("**حفظ المال:** تمنع الصلاة صاحبها من أكل أموال الناس بالباطل (كالسرقة والغش)، لأن المصلي "
       "الحقيقي يراقب الله في كسبه، كما أن الانضباط في الصلاة يبعد الإنسان عن الإسراف والتبذير في المحرمات.",
       bullet=True),
 
     # --- صفحة 5 : ثمرات الصلاة ----------------------------------------------
-    h1("ثانياً: ثمرات الصلاة النفسية والاجتماعية"),
-    h2("الثمرات النفسية"),
-    p("**الطمأنينة وراحة البال:** تفريغ الشحنات السلبية والتوتر اليومي عند السجود ولقاء الخالق "
-      "(كان النبي ﷺ يقول:", bullet=True),
-    hadith("«أَرِحْنَا بِهَا يَا بِلَالُ»"),
-    p("**التوازن العاطفي:** حماية الإنسان من الجزع والهلع عند المصائب، ومن البخل والطغيان عند النعم قال تعالى:",
-      bullet=True),
-    verse("﴿إِنَّ الْإِنْسَانَ خُلِقَ هَلُوعاً * إِذَا مَسَّهُ الشَّرُّ جَزُوعاً * وَإِذَا مَسَّهُ الْخَيْرُ مَنُوعاً * إِلَّا الْمُصَلِّينَ﴾"),
-    p("**تعزيز الانضباط الذاتي:** تقوية الإرادة وضبط الشهوات بسبب الالتزام بجدول زمني صارم ومحدد لـ خمس صلوات يومياً.",
-      bullet=True),
-    h2("الثمرات الاجتماعية"),
-    p("**المساواة والوحدة:** تذويب الفوارق الطبقية والاجتماعية؛ حيث يقف الغني والفقير، والرئيس والمرؤوس في صف واحد متلاحمين خلف إمام واحد.",
-      bullet=True),
-    p("**تقوية الروابط المجتمعية:** تعارف المصلين وتفقد أحوال بعضهم البعض يومياً في صلاة الجماعة، مما يرسخ قيم التكافل والمحبة.",
-      bullet=True),
-    p("**نشر السلام والنظام:** تعويد المجتمع على الانقياد للنظام (متابعة الإمام) وإفشاء السلام (ختام الصلاة بـ «السلام عليكم ورحمة الله»).",
-      bullet=True),
-
-    # --- صفحة 6 : حكم الصلاة في القرآن الكريم -------------------------------
     h1("حكم الصلاة ومنزلتها في القرآن الكريم والسنة النبوية الشريفة"),
     h2("أولاً: حكم الصلاة في القرآن الكريم مع بيان وجه الدلالة"),
     p("فيما يأتي الآيات الواردة في حكم الصلاة وفق ترقيم المصحف المحمدي برواية ورش عن نافع، مع وجه الدلالة بجانب كل آية."),
@@ -179,6 +145,11 @@ CONTENT = [
     reflabel("1. سورة البقرة، الآية 43"),
     verse("﴿وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ﴾", below=False),
     p("**وجه الدلالة:** ورود الأمر الصريح بإقامة الصلاة، والأصل في الأمر أنه يفيد الوجوب ما لم تصرفه قرينة، مما يدل على فرضية الصلاة.",
+      indent=True, small=True),
+    reflabel("2. سورة البقرة، الآية 110"),
+    verse("﴿وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ ۚ وَمَا تُقَدِّمُوا لِأَنْفُسِكُمْ مِنْ خَيْرٍ تَجِدُوهُ عِنْدَ اللَّهِ ۗ إِنَّ اللَّهَ بِمَا تَعْمَلُونَ بَصِيرٌ﴾",
+          below=False),
+    p("**وجه الدلالة:** أمر الله تعالى بإقامة الصلاة، وهو أمر يقتضي الوجوب، كما قرنها بإيتاء الزكاة، وهما من أعظم شعائر الإسلام.",
       indent=True, small=True),
 ]
 
@@ -308,25 +279,25 @@ class Book(FPDF):
     # -- blocs ----------------------------------------------------------------
     def draw_h1(self, text):
         self.section_title = text.replace("ثانياً: ", "").replace("أولاً: ", "")
-        self.set_font("Kufi", "B", 14.5)
-        hh = float(self.multi_cell(w=TEXT_W, h=8.0, text=text, align="R",
+        self.set_font("Kufi", "", 16)
+        hh = float(self.multi_cell(w=TEXT_W, h=9.0, text=text, align="R",
                                    dry_run=True, output="HEIGHT"))
         self.ensure(hh + 34)
-        self.y += 2.0
+        self.y += 2.4
         self.set_xy(self.x0, self.y)
         self.set_text_color(*BLACK)
-        self.multi_cell(w=TEXT_W, h=8.0, text=text, align="R")
+        self.multi_cell(w=TEXT_W, h=9.0, text=text, align="R")
         self.y = self.get_y() + 1.0
         # filet orange court + losange, côté départ (droite)
         self.set_draw_color(*ORANGE)
         self.set_line_width(0.55)
         self.line(self.x1 - 21, self.y, self.x1 - 3.4, self.y)
         diamond(self, self.x1 - 1.6, self.y, 1.3, fill=True)
-        self.y += 1.6
+        self.y += 2.0
 
     def draw_h2(self, text):
-        self.set_font("Kufi", "", 12.5)
-        hh = float(self.multi_cell(w=TEXT_W - 6, h=7.4, text=text, align="R",
+        self.set_font("Kufi", "", 13)
+        hh = float(self.multi_cell(w=TEXT_W - 6, h=7.6, text=text, align="R",
                                    dry_run=True, output="HEIGHT"))
         self.ensure(hh + 24)
         self.y += 1.6
@@ -335,21 +306,21 @@ class Book(FPDF):
         self.set_line_width(0.45)
         diamond(self, self.x1 - 2.2, self.y + 3.6, 1.9, fill=True)
         self.set_xy(self.x0, self.y)
-        self.set_font("Kufi", "", 12.5)
+        self.set_font("Kufi", "", 13)
         self.set_text_color(*BLACK)
-        self.multi_cell(w=TEXT_W - 6, h=7.4, text=text, align="R")
+        self.multi_cell(w=TEXT_W - 6, h=7.6, text=text, align="R")
         self.y = self.get_y() + 1.0
 
     def draw_h3(self, text):
-        self.set_font("Kufi", "", 11)
-        hh = float(self.multi_cell(w=TEXT_W, h=6.8, text=text, align="R",
+        self.set_font("Kufi", "", 11.5)
+        hh = float(self.multi_cell(w=TEXT_W, h=7.0, text=text, align="R",
                                    dry_run=True, output="HEIGHT"))
         self.ensure(hh + 9)
         self.y += 1.6
         self.set_xy(self.x0, self.y)
-        self.set_font("Kufi", "", 11)
+        self.set_font("Kufi", "", 11.5)
         self.set_text_color(*BLACK)
-        self.multi_cell(w=TEXT_W, h=6.8, text=text, align="R")
+        self.multi_cell(w=TEXT_W, h=7.0, text=text, align="R")
         # filet fin sous le titre de rubrique
         self.y = self.get_y() + 0.6
         self.set_draw_color(*ORANGE)
@@ -357,30 +328,103 @@ class Book(FPDF):
         self.line(self.x0, self.y, self.x1, self.y)
         self.y += 1.4
 
+    # -- justification arabe par kashida (tatweel) ---------------------------
+    _NONJOIN = set("اأإآدذرزوؤةىء")
+    _PUNCT = "،.:)؛؟»﴾"
+    _DIAC = set(chr(c) for c in range(0x064B, 0x0653))
+
+    def _tokens(self, text):
+        """Decoupe en mots en preservant les spans **gras** du markdown."""
+        out = []; bold = False
+        for tok in text.split():
+            t = tok
+            if t.startswith("**"):
+                bold = True; t = t[2:]
+            ends = t.endswith("**") and len(t) > 2
+            core = t[:-2] if ends else t
+            if core:
+                out.append((core, bold))
+            if ends:
+                bold = False
+        return out
+
+    def _wrap(self, text, w, size):
+        """Retourne les lignes justifiees : l'excedent est absorbe par des
+        tatweels (kashida) sur les mots extensibles, puis un residu minime
+        d'espacement inter-mots plafonne. Derniere ligne : alignement naturel."""
+        meas = []
+        for core, b in self._tokens(text):
+            self.set_font("Naskh", "B" if b else "", size)
+            meas.append([core, b, self.get_string_width(core)])
+        self.set_font("Naskh", "", size)
+        sp = self.get_string_width(" ")
+        tw = max((self.get_string_width("بـــ") - self.get_string_width("بـ")) / 2.0, 0.4)
+        lines = []; cur = []; curw = 0.0
+        for it in meas:
+            add = it[2] if not cur else sp + it[2]
+            if cur and curw + add > w:
+                lines.append(cur); cur = [it]; curw = it[2]
+            else:
+                cur.append(it); curw += add
+        if cur:
+            lines.append(cur)
+        wrapped = []
+        for li, line in enumerate(lines):
+            drawn = [[c, b, wd] for c, b, wd in line]
+            spacing = sp
+            if li < len(lines) - 1 and len(line) > 1:
+                total = sum(i[2] for i in line) + sp * (len(line) - 1)
+                extra = w - total
+                if extra > 0.5:
+                    elig = []
+                    for idx, (core, b, wd) in enumerate(drawn):
+                        stem = core[:len(core.rstrip(self._PUNCT))]
+                        if stem and stem[-1] not in self._NONJOIN and stem[-1] not in self._DIAC:
+                            elig.append(idx)
+                    elong = {}; remain = extra; pool = list(elig); guard = 0
+                    while remain > tw * 0.55 and pool and guard < 300:
+                        guard += 1
+                        for idx in list(pool):
+                            if remain <= tw * 0.55:
+                                break
+                            if elong.get(idx, 0) * tw >= 7.0:
+                                pool.remove(idx); continue
+                            elong[idx] = elong.get(idx, 0) + 1; remain -= tw
+                    for idx, k in elong.items():
+                        core, b, wd = drawn[idx]
+                        cut = len(core.rstrip(self._PUNCT))
+                        new = core[:cut] + "ـ" * k + core[cut:]
+                        self.set_font("Naskh", "B" if b else "", size)
+                        drawn[idx] = [new, b, self.get_string_width(new)]
+                    total2 = sum(i[2] for i in drawn) + sp * (len(line) - 1)
+                    rem = w - total2
+                    if rem > 0:
+                        spacing = sp + min(rem / (len(line) - 1), 1.0)
+            wrapped.append((drawn, spacing))
+        return wrapped
+
     def draw_para(self, text, opts, next_need=0.0):
         small = opts.get("small", False)
         lh = SMALL_LH if small else BODY_LH
-        size = 10.5 if small else 11.5
+        size = 11.5 if small else 13
         indent = 8.0 if (opts.get("num") or opts.get("bullet") or opts.get("indent")) else 0.0
         w = TEXT_W - indent
-        self.set_font("Naskh", "", size)
-        h = float(self.multi_cell(w=w, h=lh, text=text, align="J", markdown=True,
-                                  dry_run=True, output="HEIGHT"))
-        gap = 0.6 if opts.get("bullet") else 0.7
+        lines = self._wrap(text, w, size)
+        h = len(lines) * lh
+        gap = 1.4 if opts.get("bullet") else 2.0
         if opts.get("first_gap"):
-            gap = 2.6
+            gap = 3.0
         if h <= 4 * lh + 0.1:
             # bloc court : ne pas separer le paragraphe de son verset suivant
             self.ensure(h + next_need + (gap if self.y > TOP_Y + 0.1 else 0))
         else:
-            # bloc long : coupure intra-paragraphe autorisee (saut de page fpdf2)
+            # bloc long : coupure intra-paragraphe autorisee
             self.ensure(2 * lh + (gap if self.y > TOP_Y + 0.1 else 0))
         if self.y > TOP_Y + 0.1:
             self.y += gap
-        x = self.x0  # zone liberee a droite (depart RTL)
-        # marqueurs
+        # marqueurs (zone liberee a droite, depart RTL)
         if opts.get("num"):
-            cx, cy = self.x1 - indent / 2 - 0.5, self.y + 3.4
+            cx, cy = self.x1 - indent / 2 - 0.5, self.y + 3.9
             self.set_draw_color(*ORANGE)
             self.set_line_width(0.5)
             diamond(self, cx, cy, 3.3)
@@ -392,18 +436,28 @@ class Book(FPDF):
         elif opts.get("bullet"):
             self.set_draw_color(*ORANGE)
             self.set_line_width(0.4)
-            diamond(self, self.x1 - indent / 2 - 0.5, self.y + 3.2, 1.5, fill=True)
-        self.set_xy(x, self.y)
-        self.set_font("Naskh", "", size)
-        self.set_text_color(*BLACK)
-        self.multi_cell(w=w, h=lh, text=text, align="J", markdown=True)
-        self.y = self.get_y()
+            diamond(self, self.x1 - indent / 2 - 0.5, self.y + 3.9, 1.5, fill=True)
+        old_cm = self.c_margin
+        self.c_margin = 0
+        for drawn, spacing in lines:
+            if self.y + lh > BOT_Y:
+                self.new_content_page()
+            cx = self.x0 + w
+            for core, b, ww in drawn:
+                cx -= ww
+                self.set_font("Naskh", "B" if b else "", size)
+                self.set_text_color(*BLACK)
+                self.set_xy(cx, self.y)
+                self.cell(w=ww, h=lh, text=core, align="L")
+                cx -= spacing
+            self.y += lh
+        self.c_margin = old_cm
 
     def _verse_height(self, text, below):
-        self.set_font("Scheh", "", 14)
+        self.set_font("Scheh", "", 16)
         h = float(self.multi_cell(w=TEXT_W - 10, h=VERSE_LH, text=text, align="C",
                                   dry_run=True, output="HEIGHT"))
-        return h + 6.1 + (4.6 if below else 0.0)
+        return h + 10.2 + (5.0 if below else 0.0)
 
     def _verse_rule(self, y, fx0, fx1):
         """Filet orange interrompu au centre, losange plein au centre."""
@@ -414,57 +468,62 @@ class Book(FPDF):
         self.line(cx + 3.2, y, fx1, y)
         diamond(self, cx, y, 1.45, fill=True)
 
-    def draw_verse(self, text, ref=None, below=True, frame=False):
-        """Bloc de verset/hadith dessine ligne par ligne : coupure entre pages
-        propre (filet haut reste avec la 1re ligne, filet bas suit la derniere)."""
-        self.set_font("Scheh", "", 14)
-        lines = self.multi_cell(w=TEXT_W - 10, h=VERSE_LH, text=text, align="C",
-                                dry_run=True, output="LINES")
+    def draw_verse(self, text, ref=None, below=True, frame=False, kind="quran"):
+        """Bloc de verset (noir 100 % K) ou de hadith (orange), filets orange.
+        Dessine ligne par ligne : coupure entre pages propre. Un saut de ligne
+        explicite ("\n") force une rupture (numeros de versets conserves)."""
+        color = ORANGE if kind == "hadith" else BLACK
+        self.set_font("Scheh", "", 16)
+        lines = []
+        for seg in text.split("\n"):
+            lines.extend(self.multi_cell(w=TEXT_W - 10, h=VERSE_LH, text=seg,
+                                         align="C", dry_run=True, output="LINES"))
         fx0, fx1 = self.x0 + 9, self.x1 - 9
-        need = 12.5
+        need = 16.0
         if len(lines) == 1:
-            need = 13.5 + (4.6 if (below and ref) else 0.0)
+            need = 19.4 + (5.0 if (below and ref) else 0.0)
         self.ensure(need)
-        self.y += 0.6
+        self.y += 1.4
         self._verse_rule(self.y, fx0, fx1)
-        self.y += 1.9
+        self.y += 2.8
         for line in lines:
             if self.y + VERSE_LH > BOT_Y:
                 self.new_content_page()
                 self.y += 1.0
             self.set_xy(self.x0 + 5, self.y)
-            self.set_text_color(*ORANGE)
+            self.set_font("Scheh", "", 16)
+            self.set_text_color(*color)
             self.multi_cell(w=TEXT_W - 10, h=VERSE_LH, text=line, align="C")
             self.y = self.get_y()
         self.set_text_color(*BLACK)
-        self.y += 0.6
+        self.y += 1.0
         if below and ref:
-            if self.y + 4.6 > BOT_Y:
+            if self.y + 5.0 > BOT_Y:
                 self.new_content_page()
                 self.y += 1.0
             self.set_xy(self.x0, self.y)
-            self.set_font("Kufi", "", 8.5)
+            self.set_font("Kufi", "", 9)
             self.set_text_color(*ORANGE)
-            self.multi_cell(w=TEXT_W, h=4.6, text=ref, align="C")
+            self.multi_cell(w=TEXT_W, h=5.0, text=ref, align="C")
             self.y = self.get_y()
             self.set_text_color(*BLACK)
-        self.y += 0.9
-        if self.y + 2.1 > BOT_Y:
+        self.y += 1.8
+        if self.y + 3.2 > BOT_Y:
             self.new_content_page()
-            self.y = TOP_Y + 1.6
+            self.y = TOP_Y + 1.8
         self._verse_rule(self.y, fx0, fx1)
-        self.y += 2.1
+        self.y += 3.2
 
     def draw_reflabel(self, text):
-        self.set_font("Kufi", "", 10.5)
-        h = float(self.multi_cell(w=TEXT_W, h=6.0, text=text, align="R",
+        self.set_font("Kufi", "", 11)
+        h = float(self.multi_cell(w=TEXT_W, h=6.2, text=text, align="R",
                                   dry_run=True, output="HEIGHT"))
         self.ensure(h + 9)
         self.y += 1.6
         self.set_xy(self.x0, self.y)
-        self.set_font("Kufi", "", 10.5)
+        self.set_font("Kufi", "", 11)
         self.set_text_color(*BLACK)
-        self.multi_cell(w=TEXT_W, h=6.0, text=text, align="R")
+        self.multi_cell(w=TEXT_W, h=6.2, text=text, align="R")
         self.y = self.get_y() + 0.4
 
 
@@ -476,20 +535,20 @@ def title_page(pdf: Book):
     pdf.add_page()
     W, H = PAGE_W, PAGE_H
     # double cadre
-    pdf.set_draw_color(*BLACK); pdf.set_line_width(0.55)
+    pdf.set_draw_color(*BLACK); pdf.set_line_width(0.35)
     pdf.rect(8, 8, W - 16, H - 16)
-    pdf.set_draw_color(*ORANGE); pdf.set_line_width(0.35)
+    pdf.set_draw_color(*ORANGE); pdf.set_line_width(0.22)
     pdf.rect(10.6, 10.6, W - 21.2, H - 21.2)
     # étoiles aux coins
     pdf.set_line_width(0.4)
     for cx, cy in ((8, 8), (W - 8, 8), (8, H - 8), (W - 8, H - 8)):
         pdf.set_draw_color(*BLACK)
-        star8(pdf, cx, cy, 3.4)
+        star8(pdf, cx, cy, 2.8)
         pdf.set_draw_color(*ORANGE)
-        star8(pdf, cx, cy, 1.7)
+        star8(pdf, cx, cy, 1.4)
 
     # médaillon géométrique central haut
-    cx, cy, r = W / 2, 50, 19
+    cx, cy, r = W / 2, 48, 16
     pdf.set_draw_color(*ORANGE); pdf.set_line_width(0.5)
     octagon(pdf, cx, cy, r)
     pdf.set_draw_color(*BLACK); pdf.set_line_width(0.35)
@@ -574,7 +633,7 @@ def build():
         # réserve si le bloc suivant est un verset (éviter "قال تعالى:" orphelin)
         reserve = 0.0
         if kind == "p" and nxt and nxt[0] in ("verse", "hadith") and text.rstrip().endswith(":"):
-            reserve = pdf._verse_height(nxt[1], nxt[2].get("below", True)) * 0.3
+            reserve = max(16.0, pdf._verse_height(nxt[1], nxt[2].get("below", True)) * 0.35)
         if kind == "h1":
             pdf.draw_h1(text)
         elif kind == "h2":
@@ -584,7 +643,9 @@ def build():
         elif kind == "verse":
             pdf.draw_verse(text, ref=opts.get("ref"), below=opts.get("below", True))
         elif kind == "hadith":
-            pdf.draw_verse(text, ref=opts.get("ref"), below=False)
+            if nxt and nxt[0] == "p":
+                pdf.ensure(34)  # hadith + paragraphe de reference solidaires
+            pdf.draw_verse(text, ref=opts.get("ref"), below=False, kind="hadith")
         elif kind == "reflabel":
             pdf.draw_reflabel(text)
         else:
