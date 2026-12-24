@@ -44,6 +44,21 @@ le logo « LH » du modèle :
   (le modèle n'en comportait pas) ;
 - **p. 19–20 (Notes)** : filigrane losange + filets retracés en gris 62 %.
 
+## Personnalisation graphique légère (v2)
+
+Quatre touches discrètes, toujours limitées aux 2 encres Pantone :
+
+- **Cadre fin** Gris ROA 28 % (à 8,5 mm du bord, hors massicotage) avec un
+  losange orange centré sur les bords haut et bas — couverture, gardes
+  blanches (p. 2 et 10) et page de garde (p. 11) ;
+- **Motif « filets + losanges »** sous le logo ROA PRINT (couverture et
+  page de garde) : filets gris 45 %, losange central orange 100 % ;
+- **Gardes p. 2 et 10** (vierges au modèle) : filigrane losange au centre
+  et petit logo d'imprimeur en pied de page, dans le cadre ;
+- **Onglets de mois** sur les pages-jours (p. 12–18) : pastille
+  verticale orange en bord extérieur — « DÉC. » à gauche/droite selon la
+  page, « JAN. » à partir du 1ᵉʳ janvier — texte blanc pivoté.
+
 ## Contenu des 20 pages (inchangé par rapport au modèle)
 
 1. Couverture · 2. Page blanche · 3. Mémento · 4. Jours fériés 2027 ·

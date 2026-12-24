@@ -21,6 +21,13 @@ Le filigrane est redessiné à partir des 4 formes du losange ROA, aux teintes
 Pantone allégées (× 0,15), et les lignes d'horaires / de notes sont retracées
 par-dessus dans les mêmes teintes Pantone que le modèle.
 
+Personnalisation graphique légère (v2, toujours en 2 encres Pantone) :
+  * cadre fin Gris ROA 28 % avec losanges orange centrés sur les bords haut/bas
+    (couverture, gardes blanches p.2/p.10, page de garde p.11) ;
+  * motif « filet + losanges » sous le logo (couverture et page de garde) ;
+  * gardes p.2/p.10 : filigrane losange au centre + logo d'imprimeur en pied ;
+  * onglets de mois verticaux (DÉC./JAN.) en bord extérieur des pages-jours.
+
 Usage :
     python3 make_agenda.py [agenda_modele.pdf] [logo_roa.pdf] [agenda_sortie.pdf]
 
@@ -310,6 +317,107 @@ def place_logo(page, logo_doc, clip, centre_x, ink_bottom=None, centre_y=None, i
     return rect
 
 
+# --- Personnalisation légère (v2) : décors en surimpression ----------------
+# Les décors sont construits dans de petits PDF temporaires de la taille de la
+# page (mêmes séparations Gris ROA / orange hbabi : CS0 = orange, CS1 = gris),
+# puis posés en Form XObject sur les pages concernées. La déduplication
+# existante ramène ensuite leurs espaces couleur sur les 2 objets d'origine.
+FRAME_INSET = 24.0  # pt (≈ 8,5 mm, hors zone de massicotage)
+
+
+def make_deco_doc(ops, with_font=False):
+    """Page décorative vierge (481,89 × 680,315) portant les opérateurs `ops`."""
+    deco = pymupdf.open()
+    page = deco.new_page(width=PAGE_W, height=PAGE_H)
+    res_xref = int(deco.xref_get_key(page.xref, "Resources")[1].split()[0])
+    g = deco.get_new_xref()
+    deco.update_object(g, GRIS_CS)
+    o = deco.get_new_xref()
+    deco.update_object(o, ORANGE_CS)
+    deco.xref_set_key(res_xref, "ColorSpace/CS0", f"{o} 0 R")   # orange hbabi
+    deco.xref_set_key(res_xref, "ColorSpace/CS1", f"{g} 0 R")   # Gris ROA
+    if with_font:
+        f = deco.get_new_xref()
+        deco.update_object(f, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica "
+                               "/Encoding /WinAnsiEncoding >>")
+        deco.xref_set_key(res_xref, "Font/F1", f"{f} 0 R")
+    xref = deco.get_new_xref()
+    deco.update_object(xref, "<<>>")
+    deco.update_stream(xref, ("\n".join(ops) + "\n").encode("latin1"))
+    deco.xref_set_key(page.xref, "Contents", f"{xref} 0 R")
+    return deco
+
+
+def _diamond_ops(cx, cy_top, diag, cs, tint):
+    """Losange (carré pivoté) centré en (cx, cy_top) repère haut-gauche."""
+    r = diag / 2
+    pts = [(cx, PAGE_H - (cy_top - r)), (cx + r, PAGE_H - cy_top),
+           (cx, PAGE_H - (cy_top + r)), (cx - r, PAGE_H - cy_top)]
+    path = f"{pts[0][0]:.2f} {pts[0][1]:.2f} m " + \
+        " ".join(f"{x:.2f} {y:.2f} l" for x, y in pts[1:]) + " h f"
+    return [f"{cs} cs {tint:.4f} scn", path]
+
+
+def op_frame():
+    """Cadre fin gris 28 % + losanges orange sur les bords haut et bas."""
+    cx = PAGE_W / 2
+    ops = ["q", "/CS1 CS 0.28 SCN 0.7 w [] 0 d",
+           f"{FRAME_INSET:.2f} {FRAME_INSET:.2f} "
+           f"{PAGE_W - 2 * FRAME_INSET:.2f} {PAGE_H - 2 * FRAME_INSET:.2f} re S"]
+    ops += _diamond_ops(cx, FRAME_INSET, 11, "/CS0", 1.0)
+    ops += _diamond_ops(cx, PAGE_H - FRAME_INSET, 11, "/CS0", 1.0)
+    ops.append("Q")
+    return ops
+
+
+def op_divider(cy_top):
+    """Filets gris 45 % + losange orange central, sous le logo."""
+    cx = PAGE_W / 2
+    y = PAGE_H - cy_top
+    ops = ["q", "/CS1 CS 0.45 SCN 0.7 w [] 0 d",
+           f"{cx - 100:.2f} {y:.2f} m {cx - 16:.2f} {y:.2f} l S",
+           f"{cx + 16:.2f} {y:.2f} m {cx + 100:.2f} {y:.2f} l S"]
+    ops += _diamond_ops(cx - 28, cy_top, 6, "/CS1", 0.65)
+    ops += _diamond_ops(cx, cy_top, 12, "/CS0", 1.0)
+    ops += _diamond_ops(cx + 28, cy_top, 6, "/CS1", 0.65)
+    ops.append("Q")
+    return ops
+
+
+def op_tab(side, label):
+    """Onglet de mois vertical (coins arrondis, texte blanc pivoté)."""
+    size = 9
+    tw = pymupdf.get_text_length(label, fontname="helv", fontsize=size)
+    x0, x1, y0_top, y1_top, rad = (7.0, 23.0, 140.0, 225.0, 5.0) if side == "left" \
+        else (PAGE_W - 23.0, PAGE_W - 7.0, 140.0, 225.0, 5.0)
+    yb, yt = PAGE_H - y1_top, PAGE_H - y0_top  # bas / haut en repère PDF
+    k = 0.5523 * rad
+    rect = (
+        f"{x0 + rad:.2f} {yb:.2f} m {x1 - rad:.2f} {yb:.2f} l "
+        f"{x1 - rad + k:.2f} {yb:.2f} {x1:.2f} {yb + rad - k:.2f} {x1:.2f} {yb + rad:.2f} c "
+        f"{x1:.2f} {yt - rad:.2f} l "
+        f"{x1:.2f} {yt - rad + k:.2f} {x1 - rad + k:.2f} {yt:.2f} {x1 - rad:.2f} {yt:.2f} c "
+        f"{x0 + rad:.2f} {yt:.2f} l "
+        f"{x0 + rad - k:.2f} {yt:.2f} {x0:.2f} {yt - rad + k:.2f} {x0:.2f} {yt - rad:.2f} c "
+        f"{x0:.2f} {yb + rad:.2f} l "
+        f"{x0:.2f} {yb + rad - k:.2f} {x0 + rad - k:.2f} {yb:.2f} {x0 + rad:.2f} {yb:.2f} c h f"
+    )
+    cx, cy = (x0 + x1) / 2, PAGE_H - (y0_top + y1_top) / 2  # centre, repère PDF
+    cap_half = size * 0.36
+    if side == "left":   # lecture de bas en haut
+        tm = f"0 1 -1 0 {cx + cap_half:.2f} {cy - tw / 2:.2f} Tm"
+    else:                # lecture de haut en bas
+        tm = f"0 -1 1 0 {cx - cap_half:.2f} {cy + tw / 2:.2f} Tm"
+    return ["q", "/CS0 cs 1 scn", rect,
+            f"0 0 0 0 k BT /F1 {size} Tf {tm} ({label}) Tj ET", "Q"]
+
+
+def place_deco(page, deco_doc):
+    """Pose un décor pleine page en surimpression, sans déformation."""
+    page.show_pdf_page(pymupdf.Rect(0, 0, PAGE_W, PAGE_H), deco_doc, 0,
+                       keep_proportion=False, overlay=True)
+
+
 def dedupe_spot_objects(doc, gris_xref, orange_xref):
     """Ramène les logos insérés sur les 2 mêmes objets Séparation que les pages.
 
@@ -385,10 +493,12 @@ def main():
                centre_y=320, ink_width=260)
 
     # --- Pages 12-18 : pages-jours (filigrane + logo bas-gauche) -----------
+    daily_sides = {}
     for i in range(11, 18):
         page = doc[i]
         cs_gris, cs_orange = page_cs_names(doc, page, gris_xref, orange_xref)
         side = daily_logo_side(page)
+        daily_sides[i] = side
         redact(doc, page, WATERMARK_RECT)        # supprime filigrane LH (+ filets horaires)
         if side == "right":
             redact(doc, page, DAILY_LOGO_RECT_R)
@@ -414,6 +524,28 @@ def main():
         append_operators(doc, page, ops)
         place_logo(page, logo_doc, MAIN_CLIP, centre_x=PAGE_W / 2,
                    ink_bottom=641, ink_width=84)
+
+    # --- Personnalisation légère (v2) ---------------------------------------
+    # Cadre fin + losanges : couverture (p.1) et page de garde (p.11)
+    deco_frame = make_deco_doc(op_frame())
+    for i in (0, 10):
+        place_deco(doc[i], deco_frame)
+    # Motif « filets + losanges » sous le logo (couverture, page de garde)
+    for i, cy in ((0, 445), (10, 440)):
+        place_deco(doc[i], make_deco_doc(op_divider(cy)))
+    # Gardes blanches (p.2, p.10) : cadre + filigrane losange + logo d'imprimeur
+    wm_ops = watermark_operators(None, icon_paths, "/CS1", "/CS0",
+                                 centre=(PAGE_W / 2, 335), size=175) + ["Q"]
+    deco_garde = make_deco_doc(op_frame() + wm_ops)
+    for i in (1, 9):
+        place_deco(doc[i], deco_garde)
+        place_logo(doc[i], logo_doc, MAIN_CLIP, centre_x=PAGE_W / 2,
+                   ink_bottom=632, ink_width=84)
+    # Onglets de mois en bord extérieur des pages-jours (p.12-18)
+    for i in range(11, 18):
+        label = "DÉC." if i <= 14 else "JAN."   # p.12-15 : déc. ; p.16-18 : janv.
+        place_deco(doc[i], make_deco_doc(
+            op_tab(daily_sides[i], label), with_font=True))
 
     # --- Nettoyage pré-presse : 2 séparations uniques, aucun résidu CMJN --
     scrub_redaction_artefacts(doc)
